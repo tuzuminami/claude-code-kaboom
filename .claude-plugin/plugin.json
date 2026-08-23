@@ -1,0 +1,12 @@
+{
+  "name": "kaboom",
+  "description": "💥 Your Claude Code session randomly explodes. That's it. Purely visual — nothing breaks. Probably.",
+  "version": "1.0.0",
+  "author": {
+    "name": "tuzuminami"
+  },
+  "homepage": "https://github.com/tuzuminami/claude-code-kaboom",
+  "repository": "https://github.com/tuzuminami/claude-code-kaboom",
+  "license": "MIT",
+  "keywords": ["ascii-art", "explosion", "useless", "easter-egg", "terminal"]
+}

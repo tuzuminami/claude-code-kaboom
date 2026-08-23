@@ -1,0 +1,15 @@
+{
+  "name": "claude-code-kaboom",
+  "description": "A marketplace of exactly one completely useless plugin.",
+  "owner": {
+    "name": "tuzuminami",
+    "url": "https://github.com/tuzuminami"
+  },
+  "plugins": [
+    {
+      "name": "kaboom",
+      "source": "./",
+      "description": "💥 Your Claude Code session randomly explodes. That's it. Purely visual — nothing breaks. Probably."
+    }
+  ]
+}
