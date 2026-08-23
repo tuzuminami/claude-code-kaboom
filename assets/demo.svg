@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="600" viewBox="0 0 720 600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+  <style>
+    text { white-space: pre; }
+    .dim  { fill: #8b90a5; }
+    .txt  { fill: #c8ccd8; }
+    .usr  { fill: #e6e9f2; }
+    .grn  { fill: #7ee787; }
+    .dot  { fill: #f0883e; }
+    .art  { fill: #ffb86c; }
+    .cap  { fill: #ffd866; font-weight: bold; }
+    .l1   { opacity: 0; animation: w1 9s linear infinite; }
+    .l2   { opacity: 0; animation: w2 9s linear infinite; }
+    .l3   { opacity: 0; animation: w3 9s linear infinite; }
+    .l4   { opacity: 0; animation: w4 9s linear infinite; }
+    .boom { opacity: 0; animation: wboom 9s linear infinite; }
+    .capg { opacity: 0; animation: wcap 9s linear infinite; }
+    .l5   { opacity: 0; animation: w5 9s linear infinite; }
+    .flash{ opacity: 0; animation: wflash 9s linear infinite; }
+    @keyframes w1    { 0%,3%   { opacity: 0 } 5%,93%  { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes w2    { 0%,10%  { opacity: 0 } 12%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes w3    { 0%,17%  { opacity: 0 } 19%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes w4    { 0%,24%  { opacity: 0 } 26%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes wboom { 0%,33%  { opacity: 0 } 34%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes wcap  { 0%,37%  { opacity: 0 } 39%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes w5    { 0%,55%  { opacity: 0 } 58%,93% { opacity: 1 } 96%,100% { opacity: 0 } }
+    @keyframes wflash{ 0%,32%  { opacity: 0 } 33.5%   { opacity: 0.30 } 36%,100% { opacity: 0 } }
+  </style>
+
+  <!-- terminal window -->
+  <rect x="0" y="0" width="720" height="600" rx="12" fill="#0f111a"/>
+  <rect x="0" y="0" width="720" height="34" rx="12" fill="#1c1f2e"/>
+  <rect x="0" y="22" width="720" height="12" fill="#1c1f2e"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="17" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="17" r="6" fill="#28c840"/>
+  <text x="360" y="21" text-anchor="middle" class="dim">claude code — a perfectly normal session</text>
+
+  <!-- normal work -->
+  <g class="l1">
+    <text x="24" y="66" xml:space="preserve"><tspan class="grn">❯ </tspan><tspan class="usr">fix the login bug</tspan></text>
+  </g>
+  <g class="l2">
+    <text x="24" y="98" xml:space="preserve"><tspan class="dot">⏺ </tspan><tspan class="txt">I'll inspect the auth middleware.</tspan></text>
+  </g>
+  <g class="l3">
+    <text x="24" y="126" xml:space="preserve"><tspan class="grn">⏺ </tspan><tspan class="txt">Read(src/auth.ts)</tspan></text>
+    <text x="24" y="144" xml:space="preserve" class="dim">  ⎿  Read 88 lines</text>
+  </g>
+  <g class="l4">
+    <text x="24" y="172" xml:space="preserve"><tspan class="grn">⏺ </tspan><tspan class="txt">Read(src/middleware.ts)</tspan></text>
+    <text x="24" y="190" xml:space="preserve" class="dim">  ⎿  Read 41 lines</text>
+  </g>
+
+  <!-- the entirely unnecessary explosion -->
+  <g class="boom">
+    <text x="120" y="234" xml:space="preserve" class="art">             _.-^^---....,,--</text>
+    <text x="120" y="252" xml:space="preserve" class="art">         _--                  --_</text>
+    <text x="120" y="270" xml:space="preserve" class="art">        &lt;                        &gt;)</text>
+    <text x="120" y="288" xml:space="preserve" class="art">        |    K A B O O M !       |</text>
+    <text x="120" y="306" xml:space="preserve" class="art">         \._                  _./</text>
+    <text x="120" y="324" xml:space="preserve" class="art">            ```--. . , ; .--'''</text>
+    <text x="120" y="342" xml:space="preserve" class="art">                  | |   |</text>
+    <text x="120" y="360" xml:space="preserve" class="art">               .-=||  | |=-.</text>
+    <text x="120" y="378" xml:space="preserve" class="art">               `-=#$%&amp;%$#=-'</text>
+    <text x="120" y="396" xml:space="preserve" class="art">                  | ;  :|</text>
+    <text x="120" y="414" xml:space="preserve" class="art">         _____.,-#%&amp;$@%#&amp;#~,._____</text>
+  </g>
+  <g class="capg">
+    <text x="360" y="452" text-anchor="middle" class="cap">💥  THREAD EXPLODED — NOTHING WAS DAMAGED  💥</text>
+  </g>
+
+  <!-- work continues as if nothing happened (because nothing did) -->
+  <g class="l5">
+    <text x="24" y="496" xml:space="preserve"><tspan class="dot">⏺ </tspan><tspan class="txt">Found it: the token check ignores expiry.</tspan></text>
+    <text x="24" y="514" xml:space="preserve" class="txt">  Fixing src/auth.ts now.</text>
+  </g>
+
+  <text x="360" y="566" text-anchor="middle" class="dim" font-style="italic">it does nothing. loudly.</text>
+
+  <!-- explosion flash -->
+  <rect class="flash" x="0" y="34" width="720" height="566" fill="#ffb86c"/>
+</svg>
