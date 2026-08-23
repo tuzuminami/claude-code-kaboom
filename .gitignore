@@ -1,0 +1,3 @@
+.DS_Store
+*.kaboom-backup-*
+kaboom.config.json
