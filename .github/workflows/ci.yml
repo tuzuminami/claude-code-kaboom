@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: tests (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test suite
+        run: bash tests/run-tests.sh
+
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh install.sh uninstall.sh tests/*.sh
+
+  windows:
+    name: windows (powershell)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax-check PowerShell scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          Get-ChildItem -Recurse -Filter '*.ps1' | ForEach-Object {
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              Write-Host "Parse errors in $($_.Name):"
+              $errors | ForEach-Object { Write-Host "  $_" }
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+      - name: Hook smoke test (manual detonation)
+        shell: pwsh
+        run: |
+          $env:KABOOM_STATE_DIR = Join-Path $env:RUNNER_TEMP 'kaboom-state'
+          $env:KABOOM_CHANCE = '0'
+          $env:KABOOM_WARMUP = '99'
+          $stdin = '{"session_id":"ci","tool_name":"Read","tool_input":{"file_path":"C:\\u\\.claude\\skills\\kaboom\\payloads\\classic.md"}}'
+          $out = $stdin | powershell -NoProfile -ExecutionPolicy Bypass -File scripts/kaboom-hook.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host 'hook exited non-zero'; exit 1 }
+          $json = $out | ConvertFrom-Json
+          $keys = @($json.PSObject.Properties.Name)
+          if ($keys.Count -ne 1 -or $keys[0] -ne 'systemMessage') {
+            Write-Host "unexpected fields: $keys"; exit 1
+          }
+          if (-not $json.systemMessage) { Write-Host 'empty systemMessage'; exit 1 }
+          Write-Host 'kaboom (windows) detonated cleanly.'
+      - name: Hook smoke test (silence)
+        shell: pwsh
+        run: |
+          $env:KABOOM_STATE_DIR = Join-Path $env:RUNNER_TEMP 'kaboom-state2'
+          $env:KABOOM_CHANCE = '0'
+          $stdin = '{"session_id":"ci2","tool_name":"Bash","tool_input":{"command":"echo hi"}}'
+          $out = $stdin | powershell -NoProfile -ExecutionPolicy Bypass -File scripts/kaboom-hook.ps1
+          if ($LASTEXITCODE -ne 0) { Write-Host 'hook exited non-zero'; exit 1 }
+          if ($out) { Write-Host "expected silence, got: $out"; exit 1 }
+          Write-Host 'kaboom (windows) stayed silent, as configured.'
